@@ -1,0 +1,985 @@
+{
+  "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018
+  ],
+  "attachedUrls": {
+    "スカイスパYOKOHAMA": [
+      "https://www.instagram.com/reel/Df_UsMWRZJv/?gwpx=MWZscW9mMms4dnIwdA=="
+    ],
+    "朝日湯源泉ゆいる": [
+      "https://www.instagram.com/reel/Df_UsMWRZJv/?gwpx=MWZscW9mMms4dnIwdA=="
+    ],
+    "THERMAL SPA S.WAVE": [
+      "https://www.instagram.com/reel/Df_UsMWRZJv/?gwpx=MWZscW9mMms4dnIwdA=="
+    ]
+  },
+  "rows": [
+    {
+      "year": 2026,
+      "rank": "1",
+      "name": "TOTOPA 博多駅前店",
+      "prefecture": "福岡県",
+      "city": "福岡市",
+      "lat": 33.588922,
+      "lng": 130.417661
+    },
+    {
+      "year": 2026,
+      "rank": "2",
+      "name": "高輪SAUNAS",
+      "prefecture": "東京都",
+      "city": "港区",
+      "lat": 35.636271,
+      "lng": 139.740007
+    },
+    {
+      "year": 2026,
+      "rank": "3",
+      "name": "JIN6サウナ",
+      "prefecture": "佐賀県",
+      "city": "唐津市",
+      "lat": 33.540537,
+      "lng": 129.894748
+    },
+    {
+      "year": 2026,
+      "rank": "4",
+      "name": "サウナメッツァ大井町トラックス",
+      "prefecture": "東京都",
+      "city": "品川区",
+      "lat": 35.608133,
+      "lng": 139.734507
+    },
+    {
+      "year": 2026,
+      "rank": "5",
+      "name": "休日湯",
+      "prefecture": "北海道",
+      "city": "札幌市",
+      "lat": 42.968002,
+      "lng": 141.162539
+    },
+    {
+      "year": 2026,
+      "rank": "6",
+      "name": "黄金湯 新宿",
+      "prefecture": "東京都",
+      "city": "新宿区",
+      "lat": 35.700045,
+      "lng": 139.71027
+    },
+    {
+      "year": 2026,
+      "rank": "7",
+      "name": "毎日サウナ東京 幕張店",
+      "prefecture": "千葉県",
+      "city": "千葉市",
+      "lat": 35.666541,
+      "lng": 140.03824
+    },
+    {
+      "year": 2026,
+      "rank": "8",
+      "name": "HOTEL 白林 HAKODATE",
+      "prefecture": "北海道",
+      "city": "函館市",
+      "lat": 41.767652,
+      "lng": 140.70201
+    },
+    {
+      "year": 2026,
+      "rank": "9",
+      "name": "SAUNA SAKURADO",
+      "prefecture": "福岡県",
+      "city": "福岡市",
+      "lat": 33.597432,
+      "lng": 130.407127
+    },
+    {
+      "year": 2026,
+      "rank": "10",
+      "name": "御成桑拿",
+      "prefecture": "神奈川県",
+      "city": "鎌倉市",
+      "lat": 35.31881,
+      "lng": 139.548884
+    },
+    {
+      "year": 2026,
+      "rank": "11",
+      "name": "SAUNA TEN \"Birch and cloud forest\"",
+      "prefecture": "長野県",
+      "city": "小海町",
+      "lat": 36.056359,
+      "lng": 138.414958
+    },
+    {
+      "year": 2026,
+      "rank": "sp",
+      "name": "REBOOT!",
+      "prefecture": "福岡県",
+      "city": "福岡市",
+      "lat": 33.590528,
+      "lng": 130.396196
+    },
+    {
+      "year": 2025,
+      "rank": "1",
+      "name": "湯宿だいいち",
+      "prefecture": "北海道",
+      "city": "中標津町",
+      "lat": 43.587779695355366,
+      "lng": 144.72273453493352
+    },
+    {
+      "year": 2025,
+      "rank": "2",
+      "name": "サウナ東京",
+      "prefecture": "東京都",
+      "city": "港区",
+      "lat": 35.67342173432551,
+      "lng": 139.7376642204339
+    },
+    {
+      "year": 2025,
+      "rank": "3",
+      "name": "温泉バルコニー King & Queen",
+      "prefecture": "埼玉県",
+      "city": "所沢市",
+      "lat": 35.81186238253307,
+      "lng": 139.43036022534935
+    },
+    {
+      "year": 2025,
+      "rank": "4",
+      "name": "SATOYAMA TERRACE",
+      "prefecture": "千葉県",
+      "city": "富津市",
+      "lat": 35.20831305968865,
+      "lng": 139.9143245253245
+    },
+    {
+      "year": 2025,
+      "rank": "5",
+      "name": "TOTOPA 都立明治公園店",
+      "prefecture": "東京都",
+      "city": "新宿区",
+      "lat": 35.67483735090099,
+      "lng": 139.71290903900137
+    },
+    {
+      "year": 2025,
+      "rank": "6",
+      "name": "KIWAMI SAUNA 大須",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "lat": 35.15537585308197,
+      "lng": 136.90040306949848
+    },
+    {
+      "year": 2025,
+      "rank": "7",
+      "name": "おちあいろう",
+      "prefecture": "静岡県",
+      "city": "伊豆市",
+      "lat": 34.88968440818535,
+      "lng": 138.92726008465803
+    },
+    {
+      "year": 2025,
+      "rank": "8",
+      "name": "sauna kolme kylä",
+      "prefecture": "岡山県",
+      "city": "岡山市",
+      "lat": 34.63247991270624,
+      "lng": 133.93020258227818
+    },
+    {
+      "year": 2025,
+      "rank": "9",
+      "name": "Janu Tokyo / Spa House Experience",
+      "prefecture": "東京都",
+      "city": "港区",
+      "lat": 35.6622722745254,
+      "lng": 139.74082458059868
+    },
+    {
+      "year": 2025,
+      "rank": "10",
+      "name": "SAUNA SAKURADO",
+      "prefecture": "福岡県",
+      "city": "福岡市",
+      "lat": 33.59749019519804,
+      "lng": 130.4071860747687
+    },
+    {
+      "year": 2025,
+      "rank": "11",
+      "name": "知内温泉 呼吸の間",
+      "prefecture": "北海道",
+      "city": "知内町",
+      "lat": 41.595809877049,
+      "lng": 140.29496907901418
+    },
+    {
+      "year": 2025,
+      "rank": "sp",
+      "name": "万博サウナ「太陽のつぼみ」",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "lat": 34.6528834579508,
+      "lng": 135.37429589646663
+    },
+    {
+      "year": 2024,
+      "rank": "1",
+      "name": "TOTOPA 都立明治公園店",
+      "prefecture": "東京都",
+      "city": "新宿区",
+      "lat": 35.67483735090099,
+      "lng": 139.71290903900137
+    },
+    {
+      "year": 2024,
+      "rank": "2",
+      "name": "サウナ東京",
+      "prefecture": "東京都",
+      "city": "港区",
+      "lat": 35.67342173432551,
+      "lng": 139.7376642204339
+    },
+    {
+      "year": 2024,
+      "rank": "3",
+      "name": "TREATMENT SAUNA SteaMs.",
+      "prefecture": "東京都",
+      "city": "港区",
+      "lat": 35.6675990976661,
+      "lng": 139.72976584085418
+    },
+    {
+      "year": 2024,
+      "rank": "4",
+      "name": "大阪サウナDESSE",
+      "prefecture": "大阪府",
+      "city": "大阪市",
+      "lat": 34.676562090799315,
+      "lng": 135.50158116779633
+    },
+    {
+      "year": 2024,
+      "rank": "5",
+      "name": "北こぶし知床 ホテル&リゾート",
+      "prefecture": "北海道",
+      "city": "斜里町",
+      "lat": 44.072179628534165,
+      "lng": 144.99550402775063
+    },
+    {
+      "year": 2024,
+      "rank": "6",
+      "name": "別邸 仙寿庵",
+      "prefecture": "群馬県",
+      "city": "みなかみ町",
+      "lat": 36.785625645242845,
+      "lng": 138.95749469672114
+    },
+    {
+      "year": 2024,
+      "rank": "7",
+      "name": "CYCL",
+      "prefecture": "山梨県",
+      "city": "山中湖村",
+      "lat": 35.4152276283435,
+      "lng": 138.89553063713754
+    },
+    {
+      "year": 2024,
+      "rank": "8",
+      "name": "Hiki stargazing sauna",
+      "prefecture": "広島県",
+      "city": "広島市",
+      "lat": 34.395164592597396,
+      "lng": 132.44752716963777
+    },
+    {
+      "year": 2024,
+      "rank": "9",
+      "name": "星野リゾート 青森屋",
+      "prefecture": "青森県",
+      "city": "三沢市",
+      "lat": 40.66193836664385,
+      "lng": 141.35540498155106
+    },
+    {
+      "year": 2024,
+      "rank": "10",
+      "name": "塚原から風呂",
+      "prefecture": "香川県",
+      "city": "さぬき市",
+      "lat": 34.24821505221725,
+      "lng": 134.16614598801598
+    },
+    {
+      "year": 2024,
+      "rank": "11",
+      "name": "泊まれるサウナ屋さん 品川サウナ",
+      "prefecture": "東京都",
+      "city": "品川区",
+      "lat": 35.607135412578515,
+      "lng": 139.73338548317952
+    },
+    {
+      "year": 2024,
+      "rank": "sp",
+      "name": "大谷元気炉六号基",
+      "prefecture": "栃木県",
+      "city": "宇都宮市",
+      "lat": 36.60218719201417,
+      "lng": 139.82331647976272
+    },
+    {
+      "year": 2023,
+      "rank": "1",
+      "name": "ウェルビー栄",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "lat": 35.1666060677125,
+      "lng": 136.905703154053
+    },
+    {
+      "year": 2023,
+      "rank": "2",
+      "name": "サウナ東京",
+      "prefecture": "東京都",
+      "city": "港区",
+      "lat": 35.6734303621483,
+      "lng": 139.737755395332
+    },
+    {
+      "year": 2023,
+      "rank": "3",
+      "name": "The Sauna",
+      "prefecture": "長野県",
+      "city": "信濃町",
+      "lat": 36.8256775732838,
+      "lng": 138.204693225291
+    },
+    {
+      "year": 2023,
+      "rank": "4",
+      "name": "スパメッツァ仙台 竜泉寺の湯",
+      "prefecture": "宮城県",
+      "city": "仙台市",
+      "lat": 38.3532413244691,
+      "lng": 140.876859811867
+    },
+    {
+      "year": 2023,
+      "rank": "5",
+      "name": "登別グランドホテル",
+      "prefecture": "北海道",
+      "city": "登別市",
+      "lat": 42.4921044192834,
+      "lng": 141.141857152983
+    },
+    {
+      "year": 2023,
+      "rank": "6",
+      "name": "渋谷SAUNAS",
+      "prefecture": "東京都",
+      "city": "渋谷区",
+      "lat": 35.6563144448377,
+      "lng": 139.700809052226
+    },
+    {
+      "year": 2023,
+      "rank": "7",
+      "name": "BOTANICAL POOL CLUB",
+      "prefecture": "千葉県",
+      "city": "鋸南町",
+      "lat": 35.1084440796315,
+      "lng": 139.84460909638
+    },
+    {
+      "year": 2023,
+      "rank": "8",
+      "name": "亜熱帯サウナ",
+      "prefecture": "沖縄県",
+      "city": "本部町",
+      "lat": 26.6420529589624,
+      "lng": 127.952080178003
+    },
+    {
+      "year": 2023,
+      "rank": "9",
+      "name": "寒の地獄旅館",
+      "prefecture": "大分県",
+      "city": "九重町",
+      "lat": 33.1128351887285,
+      "lng": 131.226890225132
+    },
+    {
+      "year": 2023,
+      "rank": "10",
+      "name": "ぬかとゆげ",
+      "prefecture": "京都府",
+      "city": "京丹後市",
+      "lat": 35.6250102207719,
+      "lng": 135.064324511744
+    },
+    {
+      "year": 2023,
+      "rank": "11",
+      "name": "パブリックハウス アンド サウナ 久米屋",
+      "prefecture": "岡山県",
+      "city": "美作市",
+      "lat": 35.1579295952923,
+      "lng": 134.239738446626
+    },
+    {
+      "year": 2023,
+      "rank": "sp",
+      "name": "tower eleven onsen & sauna（エスコンフィールドHOKKAIDO内）",
+      "prefecture": "北海道",
+      "city": "北広島市",
+      "lat": 42.9902153104652,
+      "lng": 141.551007139079
+    },
+    {
+      "year": 2022,
+      "rank": "1",
+      "name": "スパメッツァおおたか 竜泉寺の湯",
+      "prefecture": "千葉県",
+      "city": "流山市",
+      "lat": 35.872856,
+      "lng": 139.921661
+    },
+    {
+      "year": 2022,
+      "rank": "2",
+      "name": "サーマルクライムスタジオ富士",
+      "prefecture": "静岡県",
+      "city": "裾野市",
+      "lat": 35.281864,
+      "lng": 138.787018
+    },
+    {
+      "year": 2022,
+      "rank": "3",
+      "name": "The Sauna",
+      "prefecture": "長野県",
+      "city": "信濃町",
+      "lat": 36.8256775732838,
+      "lng": 138.204693225291
+    },
+    {
+      "year": 2022,
+      "rank": "4",
+      "name": "北こぶし知床 ホテル&リゾート",
+      "prefecture": "北海道",
+      "city": "斜里町",
+      "lat": 44.072179628534165,
+      "lng": 144.99550402775063
+    },
+    {
+      "year": 2022,
+      "rank": "5",
+      "name": "エイトホテル湘南藤沢",
+      "prefecture": "神奈川県",
+      "city": "藤沢市",
+      "lat": 35.337749,
+      "lng": 139.485748
+    },
+    {
+      "year": 2022,
+      "rank": "6",
+      "name": "神戸サウナ＆スパ",
+      "prefecture": "兵庫県",
+      "city": "神戸市",
+      "lat": 34.692699,
+      "lng": 135.190445
+    },
+    {
+      "year": 2022,
+      "rank": "7",
+      "name": "SANAMANE［SAZAE］",
+      "prefecture": "香川県",
+      "city": "直島町",
+      "lat": 34.45166,
+      "lng": 133.976456
+    },
+    {
+      "year": 2022,
+      "rank": "8",
+      "name": "サウナランド浅草",
+      "prefecture": "東京都",
+      "city": "台東区",
+      "lat": 35.712093,
+      "lng": 139.797424
+    },
+    {
+      "year": 2022,
+      "rank": "9",
+      "name": "サンカラホテル&スパ屋久島",
+      "prefecture": "鹿児島県",
+      "city": "屋久島町",
+      "lat": 30.26475,
+      "lng": 130.601349
+    },
+    {
+      "year": 2022,
+      "rank": "10",
+      "name": "THE Hive",
+      "prefecture": "富山県",
+      "city": "立山町",
+      "lat": 36.661236,
+      "lng": 137.348694
+    },
+    {
+      "year": 2022,
+      "rank": "11",
+      "name": "お風呂とサウナ PARADISE",
+      "prefecture": "東京都",
+      "city": "港区",
+      "lat": 35.648144,
+      "lng": 139.745926
+    },
+    {
+      "year": 2022,
+      "rank": "sp",
+      "name": "LUOVA SAUNA（株式会社タマディック）",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "lat": 35.174187,
+      "lng": 136.898193
+    },
+    {
+      "year": 2021,
+      "rank": "1",
+      "name": "御船山楽園ホテル らかんの湯",
+      "prefecture": "佐賀県",
+      "city": "武雄市",
+      "lat": 33.1861,
+      "lng": 130.017746
+    },
+    {
+      "year": 2021,
+      "rank": "2",
+      "name": "北こぶし知床 ホテル&リゾート",
+      "prefecture": "北海道",
+      "city": "斜里町",
+      "lat": 44.072179628534165,
+      "lng": 144.99550402775063
+    },
+    {
+      "year": 2021,
+      "rank": "3",
+      "name": "かるまる池袋",
+      "prefecture": "東京都",
+      "city": "豊島区",
+      "lat": 35.732449,
+      "lng": 139.708633
+    },
+    {
+      "year": 2021,
+      "rank": "4",
+      "name": "ソロサウナtune",
+      "prefecture": "東京都",
+      "city": "新宿区",
+      "lat": 35.705219,
+      "lng": 139.731323
+    },
+    {
+      "year": 2021,
+      "rank": "5",
+      "name": "サウナラボ神田",
+      "prefecture": "東京都",
+      "city": "千代田区",
+      "lat": 35.692181,
+      "lng": 139.759583
+    },
+    {
+      "year": 2021,
+      "rank": "6",
+      "name": "SHONAI HOTEL SUIDEN TERRASSE",
+      "prefecture": "山形県",
+      "city": "鶴岡市",
+      "lat": 38.7461424,
+      "lng": 139.8224564
+    },
+    {
+      "year": 2021,
+      "rank": "7",
+      "name": "SAUNAグリンピア",
+      "prefecture": "高知県",
+      "city": "高知市",
+      "lat": 33.570774,
+      "lng": 133.562241
+    },
+    {
+      "year": 2021,
+      "rank": "8",
+      "name": "Sea Sauna Shack",
+      "prefecture": "千葉県",
+      "city": "館山市",
+      "lat": 34.972633,
+      "lng": 139.788834
+    },
+    {
+      "year": 2021,
+      "rank": "9",
+      "name": "HIDEAWAY sunset camp",
+      "prefecture": "福岡県",
+      "city": "糸島市",
+      "lat": 33.5131917,
+      "lng": 130.099772
+    },
+    {
+      "year": 2021,
+      "rank": "10",
+      "name": "朝日湯源泉ゆいる",
+      "prefecture": "神奈川県",
+      "city": "川崎市",
+      "lat": 35.514744,
+      "lng": 139.714478
+    },
+    {
+      "year": 2021,
+      "rank": "11",
+      "name": "KAMAKURA HOTEL",
+      "prefecture": "神奈川県",
+      "city": "鎌倉市",
+      "lat": 35.31966,
+      "lng": 139.549789
+    },
+    {
+      "year": 2021,
+      "rank": "sp",
+      "name": "teamLab Reconnect",
+      "prefecture": "東京都",
+      "city": "港区",
+      "lat": 35.659634,
+      "lng": 139.732834
+    },
+    {
+      "year": 2020,
+      "rank": "1",
+      "name": "御船山楽園ホテル らかんの湯",
+      "prefecture": "佐賀県",
+      "city": "武雄市",
+      "lat": 33.1861,
+      "lng": 130.017746
+    },
+    {
+      "year": 2020,
+      "rank": "2",
+      "name": "かるまる池袋",
+      "prefecture": "東京都",
+      "city": "豊島区",
+      "lat": 35.732449,
+      "lng": 139.708633
+    },
+    {
+      "year": 2020,
+      "rank": "3",
+      "name": "ウェルビー福岡",
+      "prefecture": "福岡県",
+      "city": "福岡市",
+      "lat": 33.591427,
+      "lng": 130.4110273
+    },
+    {
+      "year": 2020,
+      "rank": "4",
+      "name": "湯らっくす",
+      "prefecture": "熊本県",
+      "city": "熊本市",
+      "lat": 32.785553,
+      "lng": 130.702194
+    },
+    {
+      "year": 2020,
+      "rank": "5",
+      "name": "スカイスパYOKOHAMA",
+      "prefecture": "神奈川県",
+      "city": "横浜市",
+      "lat": 35.464603,
+      "lng": 139.625
+    },
+    {
+      "year": 2020,
+      "rank": "6",
+      "name": "黄金湯",
+      "prefecture": "東京都",
+      "city": "墨田区",
+      "lat": 35.702477,
+      "lng": 139.815292
+    },
+    {
+      "year": 2020,
+      "rank": "7",
+      "name": "おちあいろう",
+      "prefecture": "静岡県",
+      "city": "伊豆市",
+      "lat": 34.88968440818535,
+      "lng": 138.92726008465803
+    },
+    {
+      "year": 2020,
+      "rank": "8",
+      "name": "8HOTEL CHIGASAKI",
+      "prefecture": "神奈川県",
+      "city": "茅ヶ崎市",
+      "lat": 35.329884,
+      "lng": 139.409378
+    },
+    {
+      "year": 2020,
+      "rank": "9",
+      "name": "森のスパリゾート 北海道ホテル",
+      "prefecture": "北海道",
+      "city": "帯広市",
+      "lat": 42.909725,
+      "lng": 143.196823
+    },
+    {
+      "year": 2020,
+      "rank": "10",
+      "name": "ume, sauna",
+      "prefecture": "奈良県",
+      "city": "山添村",
+      "lat": 34.666916,
+      "lng": 136.06485
+    },
+    {
+      "year": 2020,
+      "rank": "11",
+      "name": "サウナスイートキャビン",
+      "prefecture": "埼玉県",
+      "city": "越生町",
+      "lat": 35.946789,
+      "lng": 139.295456
+    },
+    {
+      "year": 2020,
+      "rank": "sp",
+      "name": "カンデオホテルズ",
+      "prefecture": "全国",
+      "city": "複数施設"
+    },
+    {
+      "year": 2019,
+      "rank": "1",
+      "name": "御船山楽園ホテル らかんの湯",
+      "prefecture": "佐賀県",
+      "city": "武雄市",
+      "lat": 33.1861,
+      "lng": 130.017746
+    },
+    {
+      "year": 2019,
+      "rank": "2",
+      "name": "湯らっくす",
+      "prefecture": "熊本県",
+      "city": "熊本市",
+      "lat": 32.785553,
+      "lng": 130.702194
+    },
+    {
+      "year": 2019,
+      "rank": "3",
+      "name": "SaunaLab -サウナラボ-",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "lat": 35.166744,
+      "lng": 136.904144
+    },
+    {
+      "year": 2019,
+      "rank": "4",
+      "name": "ウェルビー栄",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "lat": 35.1666060677125,
+      "lng": 136.905703154053
+    },
+    {
+      "year": 2019,
+      "rank": "5",
+      "name": "おちあいろう",
+      "prefecture": "静岡県",
+      "city": "伊豆市",
+      "lat": 34.88968440818535,
+      "lng": 138.92726008465803
+    },
+    {
+      "year": 2019,
+      "rank": "6",
+      "name": "スカイスパYOKOHAMA",
+      "prefecture": "神奈川県",
+      "city": "横浜市",
+      "lat": 35.464603,
+      "lng": 139.625
+    },
+    {
+      "year": 2019,
+      "rank": "7",
+      "name": "東京ドーム天然温泉 スパ ラクーア",
+      "prefecture": "東京都",
+      "city": "文京区",
+      "lat": 35.703152,
+      "lng": 139.752151
+    },
+    {
+      "year": 2019,
+      "rank": "8",
+      "name": "ニコーリフレ",
+      "prefecture": "北海道",
+      "city": "札幌市",
+      "lat": 43.057285,
+      "lng": 141.355255
+    },
+    {
+      "year": 2019,
+      "rank": "9",
+      "name": "琉球温泉 龍神の湯",
+      "prefecture": "沖縄県",
+      "city": "豊見城市",
+      "lat": 26.157272,
+      "lng": 127.651207
+    },
+    {
+      "year": 2019,
+      "rank": "10",
+      "name": "洞爺湖万世閣ホテルレイクサイドテラス 月の湯",
+      "prefecture": "北海道",
+      "city": "洞爺湖町",
+      "lat": 42.565933,
+      "lng": 140.824234
+    },
+    {
+      "year": 2019,
+      "rank": "11",
+      "name": "The Sauna",
+      "prefecture": "長野県",
+      "city": "信濃町",
+      "lat": 36.8256775732838,
+      "lng": 138.204693225291
+    },
+    {
+      "year": 2019,
+      "rank": "sp",
+      "name": "ドーミーイン（ビジネスホテルチューン部門）",
+      "prefecture": "全国",
+      "city": "複数施設"
+    },
+    {
+      "year": 2018,
+      "rank": "1",
+      "name": "ウェルビー栄",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "lat": 35.1666060677125,
+      "lng": 136.905703154053
+    },
+    {
+      "year": 2018,
+      "rank": "2",
+      "name": "湯らっくす",
+      "prefecture": "熊本県",
+      "city": "熊本市",
+      "lat": 32.785553,
+      "lng": 130.702194
+    },
+    {
+      "year": 2018,
+      "rank": "3",
+      "name": "ニューウイング",
+      "prefecture": "東京都",
+      "city": "墨田区",
+      "lat": 35.694069,
+      "lng": 139.813095
+    },
+    {
+      "year": 2018,
+      "rank": "4",
+      "name": "ニコーリフレ",
+      "prefecture": "北海道",
+      "city": "札幌市",
+      "lat": 43.057285,
+      "lng": 141.355255
+    },
+    {
+      "year": 2018,
+      "rank": "5",
+      "name": "marushin spa",
+      "prefecture": "東京都",
+      "city": "渋谷区",
+      "lat": 35.673801,
+      "lng": 139.665848
+    },
+    {
+      "year": 2018,
+      "rank": "6",
+      "name": "Times SPA RESTA",
+      "prefecture": "東京都",
+      "city": "豊島区",
+      "lat": 35.7287722,
+      "lng": 139.7174078
+    },
+    {
+      "year": 2018,
+      "rank": "7",
+      "name": "スカイスパYOKOHAMA",
+      "prefecture": "神奈川県",
+      "city": "横浜市",
+      "lat": 35.464603,
+      "lng": 139.625
+    },
+    {
+      "year": 2018,
+      "rank": "8",
+      "name": "豊島園 庭の湯",
+      "prefecture": "東京都",
+      "city": "練馬区",
+      "lat": 35.743992,
+      "lng": 139.64797
+    },
+    {
+      "year": 2018,
+      "rank": "9",
+      "name": "舞浜ユーラシア",
+      "prefecture": "千葉県",
+      "city": "浦安市",
+      "lat": 35.6271803,
+      "lng": 139.8956551
+    },
+    {
+      "year": 2018,
+      "rank": "10",
+      "name": "THERMAL SPA S.WAVE",
+      "prefecture": "神奈川県",
+      "city": "大磯町",
+      "lat": 35.30196,
+      "lng": 139.279037
+    },
+    {
+      "year": 2018,
+      "rank": "11",
+      "name": "IZBA",
+      "prefecture": "福岡県",
+      "city": "宗像市",
+      "lat": 33.868233,
+      "lng": 130.527603
+    }
+  ]
+}

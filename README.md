@@ -1,7 +1,33 @@
-# 行きたい場所（サウナ訪問チェック）
+# 行きたい場所マップ
 
-静的フロントのみ。訪問状態は制限付き Edge Function `sauna-visits-personal-api` 経由で更新します。
+個人の行きたい場所（サウナ・趣味）を日本地図で見る静的アプリです。GitHub Pages で公開しています。
 
-開き方: `https://<pages-host>/#key=YOUR_CAPABILITY`
+開き方: `https://yamashita0330.github.io/sauna-atlas/`
 
-クライアントに Supabase プロジェクトキーは含みません。URL の `#key=` は公開URLに載るため誰でも見えます。プロキシは `sauna_visits` の visited 更新に限定されています。
+訪問チェックは、これまでと同じ URL フラグメント `#key=` があるときだけ有効です。キーはリポジトリに置きません。チェックの読み書きは従来どおり Edge Function `sauna-visits-personal-api` 経由で、テーブル `sauna_visits` の `visited` だけを更新します。
+
+## ピンを足す
+
+`data/places.json` の配列の末尾に 1 件追加します。
+
+```json
+{
+  "id": "p44",
+  "name": "施設名",
+  "category": "サウナ",
+  "prefecture": "徳島県",
+  "lat": 34.07,
+  "lng": 134.55,
+  "note": "徳島県徳島市○○1-2-3。",
+  "url": "https://example.com/",
+  "moreUrls": ["https://www.instagram.com/p/xxxxxxxx/"]
+}
+```
+
+- `category` は `サウナ` / `スポーツ` / `グルメ`
+- `note` に市区町村と番地を書くと、ピンのカードにその一文が出ます
+- `url` が公式サイトなら「公式サイト」、Instagram や YouTube なら「元のページ」になります。`moreUrls` は「紹介投稿」です
+- `name` が訪問チェックの識別子です。名前を変えると、別の訪問記録になります
+- `#key=` 付きで開いて「行った」にすると、その施設の行が `sauna_visits` になければ作られます
+
+受賞一覧は `data/awards.json`、県の形は `data/prefectures.json` です。
