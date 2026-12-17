@@ -61,8 +61,34 @@ function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
+const KEY_STORE = "sauna-atlas-key";
+
+function hashKey() {
+  return new URLSearchParams((location.hash || "").replace(/^#/, "")).get("key") || "";
+}
+
+function storedKey() {
+  try {
+    return localStorage.getItem(KEY_STORE) || "";
+  } catch {
+    return "";
+  }
+}
+
+function rememberKey(key) {
+  try {
+    if (key) localStorage.setItem(KEY_STORE, key);
+  } catch { /* private mode */ }
+}
+
+function forgetKey() {
+  try {
+    localStorage.removeItem(KEY_STORE);
+  } catch { /* private mode */ }
+}
+
 function readKey() {
-  return new URLSearchParams(location.hash.replace(/^#/, "")).get("key") || "";
+  return hashKey() || storedKey();
 }
 
 function mercY(lat) {
@@ -581,7 +607,7 @@ function placeCard(place) {
     ${mark}
     <div class="place-body">
       <h3>${esc(place.name)}</h3>
-      <small>${esc(place.prefecture)} · ${esc(place.category)}</small>
+      <small>${esc(place.prefecture)}</small>
       <small>${esc(placeLocation(place))}</small>
       <div class="links">${checkButton(place.name)}${links}</div>
     </div>
@@ -597,15 +623,13 @@ function paintCard() {
     card.innerHTML = "";
     return;
   }
-  const color = place.award ? "#BE931E" : CATEGORY_COLOR[place.category];
-  const mark = place.award ? goldBadge(18) : iconBadge(place.category, 18);
   const awards = awardLabels(place.name);
   const visited = isVisited(place.name);
   card.hidden = false;
   card.innerHTML = `
     <header>
       <div>
-        <div class="badge" style="background:${color}">${mark}<span>${place.award ? "サウナシュラン受賞" : esc(place.category)}</span></div>
+        ${place.award ? `<div class="badge" style="background:#BE931E">${goldBadge(18)}<span>サウナシュラン受賞</span></div>` : ""}
         <h2>${visited ? visitedBadge(26) : ""}${esc(place.name)}</h2>
         <div class="where">${esc(place.prefecture)}</div>
         <div class="where">${esc(placeLocation(place))}</div>
@@ -625,9 +649,6 @@ function paintControls() {
   const national = all.length;
   const outside = all.filter((place) => place.prefecture !== HOME).length;
   const selectedPref = state.region !== "全国" && state.region !== "県外";
-  const pool = state.places.filter((place) => matchesVisit(place.name) && (!awardsOnly() || hasAwardInRows(place.name, awardRows())) && matchesRegion(place.prefecture, state.region));
-  const catCounts = { すべて: pool.length, サウナ: 0, スポーツ: 0, グルメ: 0 };
-  for (const place of pool) catCounts[place.category] += 1;
   const yearChips = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "all"].map((year) =>
     `<button type="button" data-action="year" data-year="${year}" aria-pressed="${state.awardYear === year}">${year === "all" ? "ALL" : year}</button>`
   ).join("");
@@ -650,8 +671,6 @@ function paintControls() {
     </div>
   `;
   document.querySelector("#more").innerHTML = `
-    <div class="cats" role="tablist" aria-label="カテゴリ">${CATEGORIES.map((category) => `
-      <button type="button" role="tab" data-action="category" data-value="${category}" aria-selected="${state.filter === category}">${category === "すべて" ? "" : iconBadge(category, 22)}<span>${category}</span><span class="n">${catCounts[category]}</span></button>`).join("")}</div>
     <div class="layer">${goldBadge(24)}<label><input type="checkbox" data-action="layer" ${state.showAwards ? "checked" : ""}>受賞レイヤー</label></div>
     <div class="bar" role="group" aria-label="受賞年">${yearChips}</div>
     <p class="counts-line">マイスポット ${filteredAll().filter((place) => matchesRegion(place.prefecture, state.region)).length} · 受賞施設 ${awardMapPlaces(awardRows()).length}</p>
@@ -762,11 +781,24 @@ async function loadVisits() {
   }
   try {
     const rows = await api("GET");
+    rememberKey(state.key);
     if (state.pending.size) return;
     state.visits = new Map(rows.map((row) => [row.facility_id, row.visited]));
     state.sync = "同期済み";
-  } catch {
-    state.sync = "接続エラー";
+  } catch (error) {
+    const unauthorized = String(error && error.message).includes("401");
+    if (unauthorized) {
+      forgetKey();
+      if (!hashKey()) {
+        state.key = "";
+        state.visits.clear();
+        state.sync = "";
+      } else {
+        state.sync = "接続エラー";
+      }
+    } else {
+      state.sync = "接続エラー";
+    }
   }
   paint();
 }
@@ -897,8 +929,15 @@ function shell() {
     </section>
     <footer class="footer">個人のコレクション · サウナシュラン公式サイトではありません</footer>
   `;
-  document.querySelector("#app").addEventListener("click", onClick);
-  document.querySelector("#app").addEventListener("change", onChange);
+  const app = document.querySelector("#app");
+  app.addEventListener("click", onClick);
+  app.addEventListener("change", onChange);
+  const card = document.querySelector(".pin-card");
+  const keepTouch = (event) => event.stopPropagation();
+  card.addEventListener("pointerdown", keepTouch);
+  card.addEventListener("pointerup", keepTouch);
+  card.addEventListener("touchstart", keepTouch, { passive: true });
+  card.addEventListener("touchend", keepTouch, { passive: true });
   mountMap();
 }
 
