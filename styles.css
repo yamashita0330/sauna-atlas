@@ -56,6 +56,44 @@ a { color: var(--gold-deep); }
   color: var(--gold);
 }
 .sync[data-state="error"] { color: #e0b4a8; }
+.lock {
+  width: 44px;
+  height: 32px;
+  margin: -6px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+.lock[hidden] { display: none; }
+.unlock {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.unlock[hidden] { display: none; }
+.unlock input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  background: #151813;
+  color: var(--text);
+  border: 1px solid #706444;
+  border-radius: 2px;
+  padding: 8px 12px;
+  font-size: 16px;
+}
+.unlock input.invalid { border-color: #e0b4a8; }
+.unlock button {
+  min-height: 44px;
+  min-width: 72px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--gold-2);
+  color: #151710;
+}
 
 .hero {
   position: relative;

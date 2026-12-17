@@ -1,6 +1,12 @@
 "use strict";
 
-const CACHE = "atlas-shell-v3";
+const CACHE = "atlas-shell-v4";
+let sessionKey = "";
+
+self.addEventListener("message", (event) => {
+  const key = event.data && event.data.type === "key" ? event.data.key : "";
+  if (typeof key === "string" && /^[0-9a-f]{32,128}$/.test(key)) sessionKey = key;
+});
 const SHELL = [
   "./",
   "./index.html",
@@ -37,6 +43,18 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith("/manifest.webmanifest") && sessionKey) {
+    event.respondWith((async () => {
+      const response = await fetch(request, { cache: "reload" });
+      const json = await response.json();
+      json.start_url = `./#key=${sessionKey}`;
+      return new Response(JSON.stringify(json), {
+        headers: { "Content-Type": "application/manifest+json", "Cache-Control": "no-store" },
+      });
+    })());
+    return;
+  }
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);

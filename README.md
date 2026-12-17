@@ -4,6 +4,8 @@
 
 開き方: `https://yamashita0330.github.io/sauna-atlas/`
 
+ホーム画面のアイコンは Safari と保存場所が別です。アイコンを開き、錠から `#key=` のついたリンクを一度貼ると、その後の起動でもチェックできます。
+
 訪問チェックは、これまでと同じ URL フラグメント `#key=` があるときだけ有効です。キーはリポジトリに置きません。チェックの読み書きは従来どおり Edge Function `sauna-visits-personal-api` 経由で、テーブル `sauna_visits` の `visited` だけを更新します。
 
 ## ピンを足す

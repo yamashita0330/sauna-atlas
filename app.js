@@ -40,6 +40,7 @@ const state = {
   pickerOpen: false,
   selectedId: null,
   key: "",
+  unlockOpen: false,
   visits: new Map(),
   pending: new Set(),
   sync: "",
@@ -89,6 +90,23 @@ function forgetKey() {
 
 function readKey() {
   return hashKey() || storedKey();
+}
+
+function parseKey(raw) {
+  const text = String(raw || "").trim();
+  const embedded = text.match(/[#?&]key=([0-9a-fA-F]{32,128})/);
+  if (embedded) return embedded[1].toLowerCase();
+  if (/^[0-9a-fA-F]{32,128}$/.test(text)) return text.toLowerCase();
+  return "";
+}
+
+function tellServiceWorker(key) {
+  if (!key || !navigator.serviceWorker) return;
+  const message = { type: "key", key };
+  navigator.serviceWorker.controller?.postMessage(message);
+  navigator.serviceWorker.ready.then((registration) => {
+    registration.active?.postMessage(message);
+  }).catch(() => {});
 }
 
 function mercY(lat) {
@@ -741,6 +759,16 @@ function paintMap() {
   paintCard();
 }
 
+function paintLock() {
+  const lock = document.querySelector(".lock");
+  const form = document.querySelector(".unlock");
+  if (!lock || !form) return;
+  const locked = !state.key;
+  lock.hidden = !locked;
+  lock.setAttribute("aria-pressed", state.unlockOpen ? "true" : "false");
+  form.hidden = !locked || !state.unlockOpen;
+}
+
 function paint() {
   const picker = document.querySelector(".picker");
   const scroll = picker ? picker.scrollTop : 0;
@@ -748,6 +776,7 @@ function paint() {
   paintStats();
   paintLists();
   paintMap();
+  paintLock();
   const nextPicker = document.querySelector(".picker");
   if (nextPicker) nextPicker.scrollTop = scroll;
 }
@@ -757,10 +786,10 @@ async function hashId(name) {
   return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("").slice(0, 24);
 }
 
-async function api(method, body) {
+async function api(method, body, token = state.key) {
   const response = await fetch(API, {
     method,
-    headers: { "X-Sauna-Token": state.key, "Content-Type": "application/json" },
+    headers: { "X-Sauna-Token": token, "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
   });
@@ -782,6 +811,7 @@ async function loadVisits() {
   try {
     const rows = await api("GET");
     rememberKey(state.key);
+    tellServiceWorker(state.key);
     if (state.pending.size) return;
     state.visits = new Map(rows.map((row) => [row.facility_id, row.visited]));
     state.sync = "同期済み";
@@ -875,6 +905,10 @@ function onClick(event) {
     map.zoomBy?.(0.65);
   } else if (action === "zoom-out") {
     map.zoomBy?.(1 / 0.65);
+  } else if (action === "unlock") {
+    state.unlockOpen = !state.unlockOpen;
+    paintLock();
+    if (state.unlockOpen) document.querySelector(".unlock input")?.focus();
   } else if (action === "scroll") {
     document.getElementById(control.dataset.target)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -890,7 +924,11 @@ function onChange(event) {
 
 function shell() {
   document.querySelector("#app").innerHTML = `
-    <div class="topline"><span>KATSUTO'S PRIVATE ATLAS</span><span class="sync" hidden></span><span>JAPAN</span></div>
+    <div class="topline"><span>KATSUTO'S PRIVATE ATLAS</span><span class="sync" hidden></span><button type="button" class="lock" data-action="unlock" aria-label="キー" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button><span>JAPAN</span></div>
+    <form class="unlock" hidden>
+      <input name="key" aria-label="キー" placeholder="#key" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button type="submit">開く</button>
+    </form>
     <header class="hero">
       <h1>行きたい場所。</h1>
       <nav class="nav" aria-label="ページ内">
@@ -938,7 +976,37 @@ function shell() {
   card.addEventListener("pointerup", keepTouch);
   card.addEventListener("touchstart", keepTouch, { passive: true });
   card.addEventListener("touchend", keepTouch, { passive: true });
+  const form = document.querySelector(".unlock");
+  form.addEventListener("submit", onUnlock);
+  form.elements.key.addEventListener("input", () => form.elements.key.classList.remove("invalid"));
   mountMap();
+}
+
+async function onUnlock(event) {
+  event.preventDefault();
+  const input = event.target.elements.key;
+  const token = parseKey(input.value);
+  if (!token) {
+    input.classList.add("invalid");
+    return;
+  }
+  input.disabled = true;
+  try {
+    const rows = await api("GET", undefined, token);
+    state.key = token;
+    rememberKey(token);
+    tellServiceWorker(token);
+    state.visits = new Map(rows.map((row) => [row.facility_id, row.visited]));
+    state.sync = "同期済み";
+    state.unlockOpen = false;
+    input.value = "";
+    input.classList.remove("invalid");
+    paint();
+  } catch {
+    input.classList.add("invalid");
+  } finally {
+    input.disabled = false;
+  }
 }
 
 async function boot() {
