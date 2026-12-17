@@ -307,6 +307,9 @@ h1 {
   font-weight: 400;
   line-height: 1.35;
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .pin-card .where { color: var(--muted); font-size: 13px; margin-top: 2px; }
 .pin-card .awards { color: var(--gold-deep); font-size: 12px; margin-top: 8px; line-height: 1.5; }

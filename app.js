@@ -341,28 +341,33 @@ function paintPins() {
     if (map.zoomPref && place.prefecture !== map.zoomPref) continue;
     const point = projectPlace(place);
     const visited = isVisited(place.name);
-    const color = visited ? "#dcc087" : place.award ? "#BE931E" : CATEGORY_COLOR[place.category];
+    const color = place.award ? "#BE931E" : CATEGORY_COLOR[place.category];
     const node = document.createElementNS(SVGNS, "g");
     node.classList.add("pin");
+    if (visited) node.classList.add("pin-visited");
     node.dataset.id = place.id;
+    node.dataset.visited = visited ? "true" : "false";
     node.dataset.x = String(point.x);
     node.dataset.y = String(point.y);
     node.setAttribute("tabindex", "0");
     node.setAttribute("role", "button");
+    node.setAttribute("aria-pressed", visited ? "true" : "false");
     node.style.cursor = "pointer";
-    const inner = visited
-      ? `<path d="M7 12l3 3 7-7" fill="none" stroke="#172015" stroke-width="2.4" stroke-linecap="round"/>`
-      : place.award
-        ? `<path d="M12 6.2L13.3 9l3.1.4-2.2 2.1.5 3.1L12 13.2 9.3 14.6l.5-3.1L7.6 9.4 10.7 9Z" fill="#BE931E"/>`
-        : glyph(place.category, color);
+    const inner = place.award
+      ? `<path d="M12 6.2L13.3 9l3.1.4-2.2 2.1.5 3.1L12 13.2 9.3 14.6l.5-3.1L7.6 9.4 10.7 9Z" fill="#BE931E"/>`
+      : glyph(place.category, color);
+    const head = visited
+      ? `<circle cx="0" cy="-19" r="11" fill="#dcc087" stroke="#172015" stroke-width="1.6"/>
+         <path d="M-5.2 -18.7 L-1.6 -15.1 L5.4 -22.2" fill="none" stroke="#172015" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<circle cx="0" cy="-18.5" r="8" fill="#fff"></circle>
+         <g transform="translate(-7.5,-26) scale(0.62)">${inner}</g>`;
     node.innerHTML = `
-      <title>${esc(place.name)}</title>
+      <title>${esc(place.name)}${visited ? "、行った" : ""}</title>
       <circle cx="0" cy="-16" r="20" fill="transparent"></circle>
       <ellipse cx="0" cy="1.5" rx="7" ry="2.8" fill="rgba(0,0,0,0.18)"></ellipse>
-      <path d="M0,0 C-9.2,-13.5 -9.5,-24.5 0,-29 C9.5,-24.5 9.2,-13.5 0,0 Z" fill="${color}" stroke="#fff" stroke-width="1.6"></path>
-      <circle cx="0" cy="-18.5" r="8" fill="#fff"></circle>
-      <g transform="translate(-7.5,-26) scale(0.62)">${inner}</g>
-      <text class="pin-label" x="12" y="-16" font-size="13" font-weight="600" fill="#f5f0de" stroke="#111b1c" stroke-width="3" paint-order="stroke" display="none" style="pointer-events:none">${esc(place.name)}</text>
+      <path d="M0,0 C-9.2,-13.5 -9.5,-24.5 0,-29 C9.5,-24.5 9.2,-13.5 0,0 Z" fill="${visited ? "#dcc087" : color}" stroke="${visited ? "#fff4ca" : "#fff"}" stroke-width="${visited ? "1.8" : "1.6"}"></path>
+      ${head}
+      <text class="pin-label" x="14" y="-16" font-size="13" font-weight="600" fill="#f5f0de" stroke="#111b1c" stroke-width="3" paint-order="stroke" display="none" style="pointer-events:none">${esc(place.name)}</text>
     `;
     const select = (event) => {
       event.preventDefault();
@@ -593,14 +598,15 @@ function paintCard() {
     return;
   }
   const color = place.award ? "#BE931E" : CATEGORY_COLOR[place.category];
-  const mark = isVisited(place.name) ? visitedBadge(18) : place.award ? goldBadge(18) : iconBadge(place.category, 18);
+  const mark = place.award ? goldBadge(18) : iconBadge(place.category, 18);
   const awards = awardLabels(place.name);
+  const visited = isVisited(place.name);
   card.hidden = false;
   card.innerHTML = `
     <header>
       <div>
         <div class="badge" style="background:${color}">${mark}<span>${place.award ? "サウナシュラン受賞" : esc(place.category)}</span></div>
-        <h2>${esc(place.name)}</h2>
+        <h2>${visited ? visitedBadge(26) : ""}${esc(place.name)}</h2>
         <div class="where">${esc(place.prefecture)}</div>
         <div class="where">${esc(placeLocation(place))}</div>
         ${awards ? `<div class="awards">サウナシュラン ${esc(awards)}</div>` : ""}

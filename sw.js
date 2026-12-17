@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "atlas-shell-v1";
+const CACHE = "atlas-shell-v2";
 const SHELL = [
   "./",
   "./index.html",
